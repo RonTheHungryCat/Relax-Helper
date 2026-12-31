@@ -1,15 +1,17 @@
 /**
  * Meditation Timer
  * 3, 5, 10 und 15 Minuten, Web-Audio-Gong zu Beginn und Ende,
- * Stummschalt-Option und optionale kurze Text-Anleitungen.
+ * 7 realistisch synthetisierte Klangwelten (100% offline),
+ * Lautstärke-Regler und optionale kurze Text-Anleitungen.
  */
 
 import { saveState } from '../storage.js';
 import {
+  SOUNDSCAPES,
   playGong,
-  previewSingingBowls,
-  startSingingBowls,
-  stopSingingBowls,
+  setSoundscapeVolume,
+  startSoundscape,
+  stopSoundscape,
   unlockAudio,
 } from '../audio.js';
 
@@ -39,13 +41,26 @@ function formatClock(totalSeconds) {
   return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
 }
 
+function getInitialSoundscape(prefs) {
+  const validIds = SOUNDSCAPES.map((s) => s.id);
+  if (validIds.includes(prefs.meditationSoundscape)) {
+    return prefs.meditationSoundscape;
+  }
+  return prefs.meditationBowlsEnabled === false ? 'none' : 'bowls';
+}
+
 export function renderMeditation(container, { state, registerCleanup, showToast }) {
   let selectedMin = DURATIONS.includes(state.preferences.lastMeditationMinutes)
     ? state.preferences.lastMeditationMinutes
     : 5;
+  let selectedSound = getInitialSoundscape(state.preferences);
+  let soundVolume = Number.isFinite(Number(state.preferences.meditationSoundVolume))
+    ? Math.max(0, Math.min(1, Number(state.preferences.meditationSoundVolume)))
+    : 0.75;
   let totalSec = selectedMin * 60;
   let remainingSec = totalSec;
   let status = 'idle'; // 'idle' | 'running' | 'paused' | 'done'
+  let isPreviewing = false;
   let timerId = null;
 
   function stopTimer() {
@@ -86,14 +101,27 @@ export function renderMeditation(container, { state, registerCleanup, showToast 
     }
   }
 
+  function updateSoundControls() {
+    const previewBtn = container.querySelector('#med-test-sound');
+    const volReadout = container.querySelector('#med-volume-val');
+    if (previewBtn) {
+      const disabled = selectedSound === 'none';
+      previewBtn.disabled = disabled;
+      previewBtn.setAttribute('aria-pressed', String(isPreviewing));
+      previewBtn.textContent = isPreviewing ? 'Vorschau stoppen' : 'Klang testen';
+    }
+    if (volReadout) {
+      volReadout.textContent = `${Math.round(soundVolume * 100)}%`;
+    }
+  }
+
   function render() {
     const muted = Boolean(state.preferences.meditationMuted);
-    const bowlsEnabled = state.preferences.meditationBowlsEnabled !== false;
     container.innerHTML = `
       <header class="page-header">
         <div class="page-eyebrow">Meditation</div>
         <h1 class="page-title">Ein paar Minuten Stille</h1>
-        <p class="page-subtitle">Sanfter Gong und optionale tibetische Klangschalen – lokal synthetisiert, komplett offline.</p>
+        <p class="page-subtitle">Sanfter Gong und realistische Klangwelten – lokal synthetisiert, komplett offline.</p>
       </header>
 
       <section class="card timer-stage" aria-live="polite">
@@ -139,13 +167,51 @@ export function renderMeditation(container, { state, registerCleanup, showToast 
             Gong testen
           </button>
         </div>
+      </section>
 
-        <div class="row-wrap mt-2" style="justify-content: center;">
-          <button type="button" class="btn btn-ghost btn-sm" id="med-bowls-btn" aria-pressed="${bowlsEnabled}">
-            ${bowlsEnabled ? 'Klangschalen: An' : 'Klangschalen: Aus'}
-          </button>
-          <button type="button" class="btn btn-ghost btn-sm" id="med-test-bowls">
-            Klangschalen testen
+      <div class="section-heading">
+        <span>Klangwelt</span>
+      </div>
+
+      <section class="card soundscape-panel" aria-label="Klangwelt auswählen">
+        <div class="soundscape-grid" role="group" aria-label="Hintergrundklang wählen">
+          ${SOUNDSCAPES.map(
+            (s) => `
+              <button
+                type="button"
+                class="soundscape-btn ${selectedSound === s.id ? 'active' : ''}"
+                data-sound="${s.id}"
+                aria-pressed="${selectedSound === s.id}"
+              >
+                <span class="soundscape-title">${s.label}</span>
+                <span class="soundscape-desc">${s.desc}</span>
+              </button>
+            `
+          ).join('')}
+        </div>
+
+        <div class="soundscape-controls">
+          <div class="soundscape-volume">
+            <label for="med-volume-slider">Lautstärke</label>
+            <input
+              type="range"
+              id="med-volume-slider"
+              min="0"
+              max="100"
+              step="1"
+              value="${Math.round(soundVolume * 100)}"
+              aria-label="Lautstärke der Klangwelt"
+            />
+            <span class="soundscape-volume-val" id="med-volume-val">${Math.round(soundVolume * 100)}%</span>
+          </div>
+          <button
+            type="button"
+            class="btn btn-ghost btn-sm"
+            id="med-test-sound"
+            aria-pressed="${isPreviewing}"
+            ${selectedSound === 'none' ? 'disabled' : ''}
+          >
+            ${isPreviewing ? 'Vorschau stoppen' : 'Klang testen'}
           </button>
         </div>
       </section>
@@ -168,22 +234,27 @@ export function renderMeditation(container, { state, registerCleanup, showToast 
 
     bindEvents();
     updateDisplay();
+    updateSoundControls();
   }
 
   function startTimer() {
     stopTimer();
+    isPreviewing = false;
     unlockAudio();
     if (!state.preferences.meditationMuted && (status === 'idle' || status === 'done')) {
       playGong('start');
     }
-    if (state.preferences.meditationBowlsEnabled !== false) {
-      startSingingBowls();
+    if (selectedSound !== 'none') {
+      startSoundscape(selectedSound, soundVolume);
+    } else {
+      stopSoundscape();
     }
     if (status === 'done') {
       remainingSec = totalSec;
     }
     status = 'running';
     updateDisplay();
+    updateSoundControls();
 
     timerId = setInterval(() => {
       if (status !== 'running') return;
@@ -192,7 +263,7 @@ export function renderMeditation(container, { state, registerCleanup, showToast 
         remainingSec = 0;
         status = 'done';
         stopTimer();
-        stopSingingBowls();
+        stopSoundscape();
         if (!state.preferences.meditationMuted) {
           playGong('end');
         }
@@ -206,7 +277,8 @@ export function renderMeditation(container, { state, registerCleanup, showToast 
     container.querySelectorAll('[data-min]').forEach((btn) => {
       btn.addEventListener('click', () => {
         stopTimer();
-        stopSingingBowls();
+        isPreviewing = false;
+        stopSoundscape();
         selectedMin = Number(btn.dataset.min);
         totalSec = selectedMin * 60;
         remainingSec = totalSec;
@@ -221,7 +293,7 @@ export function renderMeditation(container, { state, registerCleanup, showToast 
       if (status === 'running') {
         status = 'paused';
         stopTimer();
-        stopSingingBowls();
+        stopSoundscape();
         updateDisplay();
       } else {
         startTimer();
@@ -230,10 +302,12 @@ export function renderMeditation(container, { state, registerCleanup, showToast 
 
     container.querySelector('#med-cancel-btn')?.addEventListener('click', () => {
       stopTimer();
-      stopSingingBowls();
+      isPreviewing = false;
+      stopSoundscape();
       status = 'idle';
       remainingSec = totalSec;
       updateDisplay();
+      updateSoundControls();
     });
 
     container.querySelector('#med-mute-btn')?.addEventListener('click', () => {
@@ -247,30 +321,58 @@ export function renderMeditation(container, { state, registerCleanup, showToast 
       playGong('start');
     });
 
-    container.querySelector('#med-bowls-btn')?.addEventListener('click', () => {
-      const next = state.preferences.meditationBowlsEnabled === false;
-      state.preferences.meditationBowlsEnabled = next;
-      saveState(state);
-      if (status === 'running') {
-        unlockAudio();
-        if (next) {
-          startSingingBowls();
-        } else {
-          stopSingingBowls();
+    container.querySelectorAll('[data-sound]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextSound = btn.dataset.sound;
+        selectedSound = nextSound;
+        state.preferences.meditationSoundscape = nextSound;
+        state.preferences.meditationBowlsEnabled = nextSound !== 'none';
+        saveState(state);
+
+        if (status === 'running' || isPreviewing) {
+          unlockAudio();
+          if (nextSound === 'none') {
+            isPreviewing = false;
+            stopSoundscape();
+          } else {
+            startSoundscape(nextSound, soundVolume);
+          }
         }
-      }
-      render();
+        render();
+      });
     });
 
-    container.querySelector('#med-test-bowls')?.addEventListener('click', () => {
+    container.querySelector('#med-volume-slider')?.addEventListener('input', (e) => {
+      const val = Number(e.target.value);
+      soundVolume = Math.max(0, Math.min(1, val / 100));
+      state.preferences.meditationSoundVolume = soundVolume;
+      setSoundscapeVolume(soundVolume);
+      updateSoundControls();
+    });
+
+    container.querySelector('#med-volume-slider')?.addEventListener('change', () => {
+      saveState(state);
+    });
+
+    container.querySelector('#med-test-sound')?.addEventListener('click', () => {
+      if (selectedSound === 'none') return;
       unlockAudio();
-      previewSingingBowls();
+      if (isPreviewing) {
+        isPreviewing = false;
+        if (status !== 'running') {
+          stopSoundscape();
+        }
+      } else {
+        isPreviewing = true;
+        startSoundscape(selectedSound, soundVolume);
+      }
+      updateSoundControls();
     });
   }
 
   render();
   registerCleanup(() => {
     stopTimer();
-    stopSingingBowls(true);
+    stopSoundscape(true);
   });
 }

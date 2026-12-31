@@ -58,6 +58,8 @@ export function createDefaultState() {
     preferences: {
       meditationMuted: false,
       meditationBowlsEnabled: true,
+      meditationSoundscape: 'bowls',
+      meditationSoundVolume: 0.75,
       lastBreathPattern: '478',
       lastMeditationMinutes: 5,
     },
