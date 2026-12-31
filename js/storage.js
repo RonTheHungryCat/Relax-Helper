@@ -57,6 +57,7 @@ export function createDefaultState() {
     brainDump: [],
     preferences: {
       meditationMuted: false,
+      meditationBowlsEnabled: true,
       lastBreathPattern: '478',
       lastMeditationMinutes: 5,
     },

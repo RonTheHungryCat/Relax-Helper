@@ -5,7 +5,13 @@
  */
 
 import { saveState } from '../storage.js';
-import { playGong, unlockAudio } from '../audio.js';
+import {
+  playGong,
+  previewSingingBowls,
+  startSingingBowls,
+  stopSingingBowls,
+  unlockAudio,
+} from '../audio.js';
 
 const DURATIONS = [3, 5, 10, 15];
 const RING_RADIUS = 98;
@@ -82,11 +88,12 @@ export function renderMeditation(container, { state, registerCleanup, showToast 
 
   function render() {
     const muted = Boolean(state.preferences.meditationMuted);
+    const bowlsEnabled = state.preferences.meditationBowlsEnabled !== false;
     container.innerHTML = `
       <header class="page-header">
         <div class="page-eyebrow">Meditation</div>
         <h1 class="page-title">Ein paar Minuten Stille</h1>
-        <p class="page-subtitle">Sanfter Gong zu Beginn und am Ende – lokal synthetisiert, komplett offline.</p>
+        <p class="page-subtitle">Sanfter Gong und optionale tibetische Klangschalen – lokal synthetisiert, komplett offline.</p>
       </header>
 
       <section class="card timer-stage" aria-live="polite">
@@ -132,6 +139,15 @@ export function renderMeditation(container, { state, registerCleanup, showToast 
             Gong testen
           </button>
         </div>
+
+        <div class="row-wrap mt-2" style="justify-content: center;">
+          <button type="button" class="btn btn-ghost btn-sm" id="med-bowls-btn" aria-pressed="${bowlsEnabled}">
+            ${bowlsEnabled ? 'Klangschalen: An' : 'Klangschalen: Aus'}
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" id="med-test-bowls">
+            Klangschalen testen
+          </button>
+        </div>
       </section>
 
       <div class="section-heading">
@@ -160,6 +176,9 @@ export function renderMeditation(container, { state, registerCleanup, showToast 
     if (!state.preferences.meditationMuted && (status === 'idle' || status === 'done')) {
       playGong('start');
     }
+    if (state.preferences.meditationBowlsEnabled !== false) {
+      startSingingBowls();
+    }
     if (status === 'done') {
       remainingSec = totalSec;
     }
@@ -173,6 +192,7 @@ export function renderMeditation(container, { state, registerCleanup, showToast 
         remainingSec = 0;
         status = 'done';
         stopTimer();
+        stopSingingBowls();
         if (!state.preferences.meditationMuted) {
           playGong('end');
         }
@@ -186,6 +206,7 @@ export function renderMeditation(container, { state, registerCleanup, showToast 
     container.querySelectorAll('[data-min]').forEach((btn) => {
       btn.addEventListener('click', () => {
         stopTimer();
+        stopSingingBowls();
         selectedMin = Number(btn.dataset.min);
         totalSec = selectedMin * 60;
         remainingSec = totalSec;
@@ -200,6 +221,7 @@ export function renderMeditation(container, { state, registerCleanup, showToast 
       if (status === 'running') {
         status = 'paused';
         stopTimer();
+        stopSingingBowls();
         updateDisplay();
       } else {
         startTimer();
@@ -208,6 +230,7 @@ export function renderMeditation(container, { state, registerCleanup, showToast 
 
     container.querySelector('#med-cancel-btn')?.addEventListener('click', () => {
       stopTimer();
+      stopSingingBowls();
       status = 'idle';
       remainingSec = totalSec;
       updateDisplay();
@@ -223,8 +246,31 @@ export function renderMeditation(container, { state, registerCleanup, showToast 
       unlockAudio();
       playGong('start');
     });
+
+    container.querySelector('#med-bowls-btn')?.addEventListener('click', () => {
+      const next = state.preferences.meditationBowlsEnabled === false;
+      state.preferences.meditationBowlsEnabled = next;
+      saveState(state);
+      if (status === 'running') {
+        unlockAudio();
+        if (next) {
+          startSingingBowls();
+        } else {
+          stopSingingBowls();
+        }
+      }
+      render();
+    });
+
+    container.querySelector('#med-test-bowls')?.addEventListener('click', () => {
+      unlockAudio();
+      previewSingingBowls();
+    });
   }
 
   render();
-  registerCleanup(() => stopTimer());
+  registerCleanup(() => {
+    stopTimer();
+    stopSingingBowls(true);
+  });
 }

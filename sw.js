@@ -2,7 +2,7 @@
  * Relax-Helper — Service Worker (Offline-First PWA Shell)
  */
 
-const CACHE_NAME = 'relax-helper-v3-ron';
+const CACHE_NAME = 'relax-helper-v4-bowls';
 
 const PRECACHE_ASSETS = [
   './',
