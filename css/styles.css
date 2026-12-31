@@ -7,7 +7,7 @@
 :root {
   --rh-content-max: 1120px;
   --rh-logo-size: 112px;
-  --rh-logo-border: var(--ron-cream-400);
+  --rh-logo-border: var(--ron-cream-200);
   --rh-bottom-nav-height: 64px;
   --rh-safe-top: env(safe-area-inset-top, 0px);
   --rh-safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -15,10 +15,6 @@
   --rh-t-fast: var(--ron-duration-fast) var(--ron-ease);
   --rh-t-base: var(--ron-duration-base) var(--ron-ease);
   --rh-t-slow: var(--ron-duration-slow) var(--ron-ease);
-}
-
-[data-theme="dark"] {
-  --rh-logo-border: var(--ron-cream-200);
 }
 
 /* Reset & Base */
@@ -147,32 +143,47 @@ svg {
   height: 100%;
   object-fit: contain;
   display: block;
+  border-radius: var(--ron-radius-pill);
 }
 
-/* Navigation bar matches logo circle height so everything aligns to midpoint */
+/* Navigation bar matches exact logo circle height (112px) so everything aligns to midpoint */
 .ron-header-bar {
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: var(--ron-space-4);
-  min-height: var(--rh-logo-size);
+  height: var(--rh-logo-size);
   border-bottom: 1px solid var(--ron-border-strong);
 }
 
 .ron-header-brand {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2px;
 }
 
-/* Claim: Chakra Petch, 25px, 700, 0em, Electric Violet */
+/* Claim (v1.3.0): Chakra Petch, 35px, 700, 0.03em, #CFA9EE */
 .ron-claim {
   font-family: var(--ron-font-claim);
   font-size: var(--ron-text-claim);
   font-weight: 700;
-  letter-spacing: 0em;
+  letter-spacing: 0.03em;
   line-height: 1;
-  color: var(--ron-claim);
+  color: var(--ron-violet-200);
   text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Produkttitel (v1.3.0): Chakra Petch, 16px, #410E74, directly beneath Claim */
+.ron-product-title {
+  font-family: var(--ron-font-claim);
+  font-size: var(--ron-text-product-title);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+  color: var(--ron-color-product-title);
   white-space: nowrap;
 }
 
@@ -348,7 +359,11 @@ svg {
   }
 
   .ron-claim {
-    font-size: 1.25rem;
+    font-size: 1.5rem;
+  }
+
+  .ron-product-title {
+    font-size: 0.875rem;
   }
 
   .ron-logo-circle {
@@ -437,6 +452,24 @@ svg {
   font-weight: 700;
   letter-spacing: -0.025em;
   line-height: 1.12;
+  color: var(--ron-text-primary);
+}
+
+/* Home H1 (v1.3.0): Produkttitel + Produkt-Slogan in #CFA9EE */
+.page-title--home {
+  color: var(--ron-color-home-h1);
+}
+
+.page-title--home .home-slogan {
+  font-weight: 600;
+}
+
+h2.section-heading {
+  font-family: var(--ron-font-sans);
+  font-size: var(--ron-text-h2);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  text-transform: none;
   color: var(--ron-text-primary);
 }
 

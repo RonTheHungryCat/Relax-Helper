@@ -170,8 +170,8 @@ export function renderToday(container, { state, navigate }) {
 
   container.innerHTML = `
     <header class="page-header">
-      <div class="page-eyebrow">${formatDateLong(todayKey)}</div>
-      <h1 class="page-title">${getGreeting(minsNow)}</h1>
+      <div class="page-eyebrow">${formatDateLong(todayKey)} · ${getGreeting(minsNow)}</div>
+      <h1 class="page-title page-title--home">Relax-Helper · <span class="home-slogan">Ruhe, Schlaf &amp; klare Routinen</span></h1>
       <p class="page-subtitle">Kein Druck, keine Aufgabenlisten – einfach dein ruhiger Rahmen für Erholung und Schlaf.</p>
     </header>
 
@@ -190,7 +190,7 @@ export function renderToday(container, { state, navigate }) {
     </section>
 
     <div class="section-heading">
-      <span>Schnellzugriff</span>
+      <h2 class="card-heading" style="margin:0;">Schnellzugriff</h2>
     </div>
 
     <div class="grid-4" role="region" aria-label="Schnellzugriffe">
@@ -248,7 +248,7 @@ export function renderToday(container, { state, navigate }) {
     </div>
 
     <div class="section-heading">
-      <span>Heutiger Ablauf</span>
+      <h2 class="card-heading" style="margin:0;">Heutiger Ablauf</h2>
       <button class="btn btn-ghost btn-sm" data-nav="settings">Zeiten anpassen</button>
     </div>
 

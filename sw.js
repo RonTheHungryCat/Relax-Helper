@@ -2,7 +2,7 @@
  * Relax-Helper — Service Worker (Offline-First PWA Shell)
  */
 
-const CACHE_NAME = 'relax-helper-v2-ron';
+const CACHE_NAME = 'relax-helper-v3-ron';
 
 const PRECACHE_ASSETS = [
   './',
@@ -10,8 +10,8 @@ const PRECACHE_ASSETS = [
   './manifest.webmanifest',
   './css/tokens.css',
   './css/styles.css',
+  './assets/logo/ron-logo-mark.jpg',
   './icons/icon.svg',
-  './icons/logo-mark.svg',
   './icons/icon-32.png',
   './icons/icon-180.png',
   './icons/icon-192.png',

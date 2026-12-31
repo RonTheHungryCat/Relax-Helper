@@ -5,19 +5,22 @@
    ========================================================================== */
 
 :root {
-  /* Typography (v1.2.0 — final festgelegt) */
+  /* Typography (v1.3.0 — final festgelegt) */
   --ron-font-claim: "Chakra Petch", "Plus Jakarta Sans", system-ui, sans-serif;
   --ron-font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --ron-font-mono: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --ron-text-claim: 1.5625rem;  /* 25px */
-  --ron-text-h1: 2.8125rem;     /* 45px */
-  --ron-text-h2: 1.5rem;        /* 24px */
-  --ron-text-h3: 1.125rem;      /* 18px */
-  --ron-text-body: 0.9375rem;   /* 15px */
-  --ron-text-label: 0.8125rem;  /* 13px */
-  --ron-text-caption: 0.75rem;  /* 12px */
-  --ron-text-kpi: 2.0625rem;    /* 33px */
+  --ron-text-claim: 2.1875rem;         /* 35px */
+  --ron-text-product-title: 1rem;      /* 16px */
+  --ron-color-product-title: #410E74;  /* tiefstes Electric Violet */
+  --ron-color-home-h1: #CFA9EE;        /* Startseiten-H1 */
+  --ron-text-h1: 2.8125rem;            /* 45px */
+  --ron-text-h2: 1.5rem;               /* 24px */
+  --ron-text-h3: 1.125rem;             /* 18px */
+  --ron-text-body: 0.9375rem;          /* 15px */
+  --ron-text-label: 0.8125rem;         /* 13px */
+  --ron-text-caption: 0.75rem;         /* 12px */
+  --ron-text-kpi: 2.0625rem;           /* 33px */
 
   /* Spacing (4px / 8px Grid) */
   --ron-space-0: 0;
