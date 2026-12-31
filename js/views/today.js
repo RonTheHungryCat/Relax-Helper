@@ -193,7 +193,7 @@ export function renderToday(container, { state, navigate }) {
       <span>Schnellzugriff</span>
     </div>
 
-    <div class="grid-2" role="region" aria-label="Schnellzugriffe">
+    <div class="grid-4" role="region" aria-label="Schnellzugriffe">
       <button class="quick-tile" data-nav="breathing">
         <span class="tile-icon">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -256,7 +256,7 @@ export function renderToday(container, { state, navigate }) {
       ${rhythmItems
         .map((item) => {
           const isCurrent = item.key === active.key;
-          const statusLabel = item.done ? 'Erledigt' : isCurrent ? 'Jetzt' : '';
+          const statusLabel = item.done ? '● Erledigt' : isCurrent ? '◆ Jetzt' : '';
           const statusClass = item.done ? 'done' : isCurrent ? 'now' : '';
           return `
             <button class="rhythm-row ${isCurrent ? 'is-current' : ''}" data-tone="${item.tone}" data-nav="${item.route}" ${item.param ? `data-param="${item.param}"` : ''}>

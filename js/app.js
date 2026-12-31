@@ -29,6 +29,44 @@ let currentParam = null;
 const viewContainer = document.getElementById('view-container');
 const toastContainer = document.getElementById('toast-container');
 const topbarDate = document.getElementById('topbar-date');
+const themeToggle = document.getElementById('theme-toggle');
+const metaThemeColor = document.getElementById('meta-theme-color');
+const THEME_KEY = 'relax_helper_theme';
+
+function applyTheme(theme) {
+  const safeTheme = theme === 'light' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', safeTheme);
+  if (metaThemeColor) {
+    metaThemeColor.setAttribute('content', safeTheme === 'light' ? '#F4F0E0' : '#000000');
+  }
+  if (themeToggle) {
+    themeToggle.setAttribute(
+      'aria-label',
+      safeTheme === 'light' ? 'Zu Dark Mode wechseln' : 'Zu Light Mode wechseln'
+    );
+  }
+}
+
+function initTheme() {
+  let saved = 'dark';
+  try {
+    saved = localStorage.getItem(THEME_KEY) || 'dark';
+  } catch {
+    // ignore storage errors
+  }
+  applyTheme(saved);
+  themeToggle?.addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    const next = current === 'light' ? 'dark' : 'light';
+    applyTheme(next);
+    try {
+      localStorage.setItem(THEME_KEY, next);
+    } catch {
+      // ignore storage errors
+    }
+    showToast(next === 'light' ? 'Light Mode aktiv' : 'Dark Mode aktiv');
+  });
+}
 
 function updateTopbarDate() {
   if (topbarDate) {
@@ -165,6 +203,7 @@ function registerServiceWorker() {
 }
 
 // Init
+initTheme();
 bindGlobalNavigation();
 const initial = parseHash();
 renderCurrent(initial.route, initial.param);

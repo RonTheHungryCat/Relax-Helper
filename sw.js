@@ -2,14 +2,18 @@
  * Relax-Helper — Service Worker (Offline-First PWA Shell)
  */
 
-const CACHE_NAME = 'relax-helper-v1';
+const CACHE_NAME = 'relax-helper-v2-ron';
 
 const PRECACHE_ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
+  './css/tokens.css',
   './css/styles.css',
   './icons/icon.svg',
+  './icons/logo-mark.svg',
+  './icons/icon-32.png',
+  './icons/icon-180.png',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './js/app.js',

@@ -28,7 +28,7 @@ export function renderSettings(container, { state, replaceState, showToast }) {
 
       <!-- Zeitplan & .ics-Export -->
       <section class="card" aria-label="Zeitplan und Kalender-Export">
-        <h2 style="margin:0 0 12px; font-size:1.05rem;">Zeitplan &amp; Kalender-Export (.ics)</h2>
+        <h2 class="card-heading">Zeitplan &amp; Kalender-Export (.ics)</h2>
 
         <div class="setting-row">
           <div class="setting-label">
@@ -106,7 +106,7 @@ export function renderSettings(container, { state, replaceState, showToast }) {
       <!-- Checklisten anpassen -->
       <section class="card mt-3" aria-label="Checklisten anpassen">
         <div class="row-between mb-2" style="flex-wrap: wrap;">
-          <h2 style="margin:0; font-size:1.05rem;">Checklisten anpassen</h2>
+          <h2 class="card-heading" style="margin:0;">Checklisten anpassen</h2>
           <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-checklists">
             Standard wiederherstellen
           </button>
@@ -120,7 +120,7 @@ export function renderSettings(container, { state, replaceState, showToast }) {
 
       <!-- Lokales Backup -->
       <section class="card mt-3" aria-label="Backup und Wiederherstellung">
-        <h2 style="margin:0 0 6px; font-size:1.05rem;">Lokales Backup (JSON)</h2>
+        <h2 class="card-heading">Lokales Backup (JSON)</h2>
         <p class="text-sm text-secondary" style="margin:0 0 14px;">
           Sichere Reflexionen, Checklisten, Zeiten und Gedanken-Parkplatz als einfache JSON-Datei oder spiele ein früheres Backup wieder ein.
         </p>
@@ -139,7 +139,7 @@ export function renderSettings(container, { state, replaceState, showToast }) {
   function renderChecklistEditor(kind, title, items) {
     return `
       <div>
-        <div class="field-label" style="margin-bottom: 8px; color: var(--${kind === 'morning' ? 'sage' : 'lavender'});">
+        <div class="field-label editor-kind-label ${kind}">
           ${title}
         </div>
         <div>
@@ -153,7 +153,7 @@ export function renderSettings(container, { state, replaceState, showToast }) {
                   </label>
                   <input type="text" class="item-label" value="${escapeHtml(item.label)}" aria-label="Eintragstext" />
                   <button type="button" class="btn btn-danger-ghost btn-icon item-delete" aria-label="Eintrag löschen">
-                    ×
+                    ✕
                   </button>
                 </div>
               `

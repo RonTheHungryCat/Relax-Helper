@@ -1,0 +1,221 @@
+/* ==========================================================================
+   Ron the hungry Cat — Design System Tokens (v1.0.0)
+   Aesthetic: Modern-minimalistisch, funktional (Linear/Vercel-Klarheit)
+   Palette: Warm Amber & Deep Black + Electric Violet + Soft Cream
+   ========================================================================== */
+
+:root {
+  /* Typography (v1.2.0 — final festgelegt) */
+  --ron-font-claim: "Chakra Petch", "Plus Jakarta Sans", system-ui, sans-serif;
+  --ron-font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --ron-font-mono: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --ron-text-claim: 1.5625rem;  /* 25px */
+  --ron-text-h1: 2.8125rem;     /* 45px */
+  --ron-text-h2: 1.5rem;        /* 24px */
+  --ron-text-h3: 1.125rem;      /* 18px */
+  --ron-text-body: 0.9375rem;   /* 15px */
+  --ron-text-label: 0.8125rem;  /* 13px */
+  --ron-text-caption: 0.75rem;  /* 12px */
+  --ron-text-kpi: 2.0625rem;    /* 33px */
+
+  /* Spacing (4px / 8px Grid) */
+  --ron-space-0: 0;
+  --ron-space-1: 4px;
+  --ron-space-2: 8px;
+  --ron-space-3: 12px;
+  --ron-space-4: 16px;
+  --ron-space-5: 20px;
+  --ron-space-6: 24px;
+  --ron-space-8: 32px;
+  --ron-space-10: 40px;
+  --ron-space-12: 48px;
+  --ron-space-16: 64px;
+
+  /* Border Radius */
+  --ron-radius-xs: 4px;
+  --ron-radius-sm: 6px;
+  --ron-radius-md: 8px;
+  --ron-radius-lg: 12px;
+  --ron-radius-xl: 16px;
+  --ron-radius-pill: 9999px;
+
+  /* Layout & Touch */
+  --ron-container-max: 1200px;
+  --ron-container-narrow: 760px;
+  --ron-touch-min: 44px;
+
+  /* Motion */
+  --ron-duration-fast: 120ms;
+  --ron-duration-base: 180ms;
+  --ron-duration-slow: 260ms;
+  --ron-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Brand Primitives — verbindliche 4x5 Palette */
+  /* «Electric Violet» (Futterbowl, Halsband) */
+  --ron-violet-900: #410E74;
+  --ron-violet-700: #521589;
+  --ron-violet-600: #6E21AF;
+  --ron-violet-400: #9445CD;
+  --ron-violet-200: #CFA9EE;
+  --ron-violet-50:  #F6EFFB;
+  --ron-violet-950: #1D0636;
+
+  /* Tiger Brown / Amber (Fell) */
+  --ron-amber-900: #985014;
+  --ron-amber-700: #B96118;
+  --ron-amber-500: #F68E0C;
+  --ron-amber-400: #FCB023;
+  --ron-amber-100: #FEE4B4;
+  --ron-amber-50:  #FFF6E6;
+  --ron-amber-950: #291504;
+
+  /* Black / Grey (Tigermuster, Dispenser-Bowl, Hintergrund) */
+  --ron-grey-950: #000000;
+  --ron-grey-700: #434748;
+  --ron-grey-600: #626968;
+  --ron-grey-400: #839292;
+  --ron-grey-200: #C3CBCB;
+
+  /* Warm Alabaster / Soft Cream (Dispenser-Gehäuse) */
+  --ron-cream-600: #9E9B91;
+  --ron-cream-400: #C7BFAB;
+  --ron-cream-300: #E6DEBC;
+  --ron-cream-200: #EFEAD3;
+  --ron-cream-100: #F4F0E0;
+
+  /* Light Mode (Default — Soft Cream / Warm Alabaster) */
+  color-scheme: light;
+  --ron-bg-canvas: #F4F0E0;
+  --ron-bg-surface: #FFFFFF;
+  --ron-bg-subtle: #EFEAD3;
+  --ron-bg-hover: #E6DEBC;
+  --ron-bg-grid: rgba(0, 0, 0, 0.045);
+
+  --ron-border-default: #C7BFAB;
+  --ron-border-strong: #9E9B91;
+
+  --ron-text-primary: #000000;
+  --ron-text-secondary: #434748;
+  --ron-text-muted: #626968;
+  --ron-text-on-amber: #000000;
+  --ron-text-on-violet: #FFFFFF;
+  --ron-text-on-dark: #F4F0E0;
+
+  --ron-primary: var(--ron-amber-500);
+  --ron-primary-hover: var(--ron-amber-400);
+  --ron-primary-text: var(--ron-amber-900);
+  --ron-primary-soft: var(--ron-amber-100);
+
+  --ron-accent: var(--ron-violet-600);
+  --ron-accent-hover: var(--ron-violet-700);
+  --ron-accent-text: var(--ron-violet-600);
+  --ron-accent-soft: var(--ron-violet-50);
+  --ron-claim: var(--ron-violet-600);
+
+  --ron-focus-ring: var(--ron-violet-600);
+
+  /* Semantic Status (Light) */
+  --ron-success-fg: #16794B;
+  --ron-success-bg: #EAF6F0;
+  --ron-success-border: #B7E4CC;
+
+  --ron-warning-fg: #9A5B06;
+  --ron-warning-bg: #FDF6E9;
+  --ron-warning-border: #F2D399;
+
+  --ron-danger-fg: #B42318;
+  --ron-danger-bg: #FEECEB;
+  --ron-danger-border: #F5C0BC;
+
+  --ron-info-fg: #175CD3;
+  --ron-info-bg: #EEF4FF;
+  --ron-info-border: #BFD6FE;
+
+  /* Elevation (Light) */
+  --ron-shadow-card: 0 1px 2px rgba(17, 17, 19, 0.04);
+  --ron-shadow-popover: 0 8px 24px rgba(17, 17, 19, 0.08), 0 1px 2px rgba(17, 17, 19, 0.04);
+  --ron-shadow-modal: 0 20px 48px rgba(17, 17, 19, 0.14);
+
+  /* Chart Series (Light) */
+  --ron-chart-1: #F68E0C;
+  --ron-chart-2: #6E21AF;
+  --ron-chart-3: #000000;
+  --ron-chart-4: #16794B;
+  --ron-chart-5: #175CD3;
+  --ron-chart-6: #B96118;
+}
+
+/* Dark Mode (Pure Black Console — #000000) */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --ron-bg-canvas: #000000;
+  --ron-bg-surface: #0E1010;
+  --ron-bg-subtle: #181B1B;
+  --ron-bg-hover: #222626;
+  --ron-bg-grid: rgba(244, 240, 224, 0.05);
+
+  --ron-border-default: #262A2B;
+  --ron-border-strong: #434748;
+
+  --ron-text-primary: #F4F0E0;
+  --ron-text-secondary: #C3CBCB;
+  --ron-text-muted: #839292;
+
+  --ron-primary: var(--ron-amber-400);
+  --ron-primary-hover: var(--ron-amber-500);
+  --ron-primary-text: var(--ron-amber-400);
+  --ron-primary-soft: var(--ron-amber-950);
+
+  --ron-accent: var(--ron-violet-400);
+  --ron-accent-hover: var(--ron-violet-200);
+  --ron-accent-text: var(--ron-violet-200);
+  --ron-accent-soft: var(--ron-violet-950);
+  --ron-claim: var(--ron-violet-200); /* #CFA9EE — hellster Electric-Violet-Ton */
+
+  --ron-focus-ring: var(--ron-violet-400);
+
+  /* Semantic Status (Dark) */
+  --ron-success-fg: #34D399;
+  --ron-success-bg: #0D281D;
+  --ron-success-border: #1B4D38;
+
+  --ron-warning-fg: #F2AE3D;
+  --ron-warning-bg: #2A1806;
+  --ron-warning-border: #5C390E;
+
+  --ron-danger-fg: #F97066;
+  --ron-danger-bg: #2E1110;
+  --ron-danger-border: #602420;
+
+  --ron-info-fg: #60A5FA;
+  --ron-info-bg: #0E203D;
+  --ron-info-border: #1E3F73;
+
+  /* Elevation (Dark — border-led, minimal shadows) */
+  --ron-shadow-card: none;
+  --ron-shadow-popover: 0 12px 32px rgba(0, 0, 0, 0.55);
+  --ron-shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.72);
+
+  /* Chart Series (Dark) */
+  --ron-chart-1: #FCB023;
+  --ron-chart-2: #9445CD;
+  --ron-chart-3: #F4F0E0;
+  --ron-chart-4: #34D399;
+  --ron-chart-5: #60A5FA;
+  --ron-chart-6: #CFA9EE;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ron-duration-fast: 0ms;
+    --ron-duration-base: 0ms;
+    --ron-duration-slow: 0ms;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

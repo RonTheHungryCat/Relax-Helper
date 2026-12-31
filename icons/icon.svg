@@ -1,41 +1,100 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Relax-Helper">
-  <defs>
-    <radialGradient id="bgGlow" cx="50%" cy="32%" r="68%">
-      <stop offset="0%" stop-color="#223042" />
-      <stop offset="60%" stop-color="#131922" />
-      <stop offset="100%" stop-color="#0d1117" />
-    </radialGradient>
-    <linearGradient id="moonGrad" x1="25%" y1="15%" x2="80%" y2="85%">
-      <stop offset="0%" stop-color="#dcd5f3" />
-      <stop offset="100%" stop-color="#9e92c8" />
-    </linearGradient>
-    <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#7fa491" stop-opacity="0.3" />
-      <stop offset="50%" stop-color="#9dc0ac" stop-opacity="0.95" />
-      <stop offset="100%" stop-color="#7fa491" stop-opacity="0.3" />
-    </linearGradient>
-  </defs>
-  <rect width="512" height="512" rx="112" fill="url(#bgGlow)" />
-  <circle cx="256" cy="240" r="154" fill="none" stroke="#8eb39e" stroke-opacity="0.16" stroke-width="6" />
-  <circle cx="256" cy="240" r="118" fill="#18212d" stroke="#a99fd1" stroke-opacity="0.22" stroke-width="3" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Relax-Helper Logo">
+  <!-- Relax-Helper custom app icon — Ron the hungry Cat 4x5 palette, flat cel-shaded ink vector style -->
+  <rect width="512" height="512" fill="#000000"/>
+
+  <!-- Outer Geometric Framing Ring (Warm Alabaster) -->
+  <circle cx="256" cy="256" r="218" fill="#000000" stroke="#EFEAD3" stroke-width="10"/>
+  <circle cx="256" cy="256" r="196" fill="#0E1010" stroke="#434748" stroke-width="4"/>
+
+  <!-- Electric Violet Crescent Moon (cel-shaded hard edge) -->
   <path
-    d="M276 154c-48 0-86 38-86 86s38 86 86 86c22 0 42-8 57-21-10 3-20 5-31 5-46 0-84-38-84-84 0-29 15-55 37-70 7-1 14-2 21-2z"
-    fill="url(#moonGrad)"
+    d="M278 96C190 96 118 168 118 256C118 344 190 416 278 416C318 416 355 401 383 376C361 384 337 388 312 388C228 388 160 320 160 236C160 176 195 124 246 100C256 97 267 96 278 96Z"
+    fill="#6E21AF"
+    stroke="#000000"
+    stroke-width="10"
+    stroke-linejoin="round"
   />
-  <circle cx="312" cy="186" r="8" fill="#d4ad75" fill-opacity="0.9" />
+  <!-- Moon Cel-Shade Shadow Layer -->
   <path
-    d="M118 358c38-22 76-22 114 0s76 22 114 0c18-10 33-14 48-13"
-    fill="none"
-    stroke="url(#waveGrad)"
-    stroke-width="14"
-    stroke-linecap="round"
+    d="M150 282C162 346 218 394 286 394C320 394 352 382 377 362C354 378 327 388 296 388C214 388 158 342 150 282Z"
+    fill="#410E74"
   />
+  <!-- Moon Specular Highlight Sliver -->
   <path
-    d="M150 396c34-16 68-16 102 0s68 16 102 0"
+    d="M168 176C184 146 208 122 238 108"
     fill="none"
-    stroke="#8eb39e"
-    stroke-opacity="0.45"
+    stroke="#CFA9EE"
     stroke-width="10"
     stroke-linecap="round"
   />
+
+  <!-- Geometric Four-Point Star (Warm Alabaster / Amber) -->
+  <path
+    d="M358 106L365 128L387 135L365 142L358 164L351 142L329 135L351 128Z"
+    fill="#FCB023"
+    stroke="#000000"
+    stroke-width="6"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M398 162L402 173L413 177L402 181L398 192L394 181L383 177L394 173Z"
+    fill="#EFEAD3"
+  />
+
+  <!-- Calm Resting Cat Head (Ron DNA, Warm Amber + Tiger Brown, sharp geometric ink) -->
+  <!-- Left & Right Ears -->
+  <path
+    d="M196 248L208 162L264 204L308 204L364 162L376 248C376 308 336 346 286 346C236 346 196 308 196 248Z"
+    fill="#F68E0C"
+    stroke="#000000"
+    stroke-width="11"
+    stroke-linejoin="round"
+  />
+  <!-- Hard-Edge Cel Shadow (right cheek) -->
+  <path
+    d="M332 202L364 162L376 248C376 308 336 346 286 346C312 340 342 308 342 252C342 232 338 214 332 202Z"
+    fill="#B96118"
+  />
+  <!-- Specular Highlight on Left Ear/Cheek -->
+  <path
+    d="M214 236L222 184L248 204"
+    fill="none"
+    stroke="#FEE4B4"
+    stroke-width="7"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Inner Ears -->
+  <path d="M218 216L224 182L254 205Z" fill="#410E74" stroke="#000000" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M354 216L348 182L318 205Z" fill="#410E74" stroke="#000000" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Bold Black Tiger Stripes -->
+  <path d="M286 204V234" stroke="#000000" stroke-width="10" stroke-linecap="round"/>
+  <path d="M256 208L264 230" stroke="#000000" stroke-width="8" stroke-linecap="round"/>
+  <path d="M316 208L308 230" stroke="#000000" stroke-width="8" stroke-linecap="round"/>
+  <path d="M202 266H226" stroke="#000000" stroke-width="8" stroke-linecap="round"/>
+  <path d="M208 288H228" stroke="#000000" stroke-width="7" stroke-linecap="round"/>
+  <path d="M370 266H346" stroke="#000000" stroke-width="8" stroke-linecap="round"/>
+  <path d="M364 288H344" stroke="#000000" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- Calm Closed Sleeping Eyes -->
+  <path d="M238 266C246 278 264 278 272 266" fill="none" stroke="#000000" stroke-width="9" stroke-linecap="round"/>
+  <path d="M300 266C308 278 326 278 334 266" fill="none" stroke="#000000" stroke-width="9" stroke-linecap="round"/>
+
+  <!-- Muzzle Highlight (Warm Alabaster) -->
+  <path d="M262 294C262 286 274 284 286 284C298 284 310 286 310 294C310 308 298 318 286 318C274 318 262 308 262 294Z" fill="#EFEAD3" stroke="#000000" stroke-width="6"/>
+  <!-- Nose -->
+  <path d="M274 289H298L286 303Z" fill="#000000"/>
+  <!-- Calm Smile -->
+  <path d="M286 303V311M272 310C277 315 282 315 286 311C290 315 295 315 300 310" fill="none" stroke="#000000" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Electric Violet Collar + Bell -->
+  <path d="M218 338C240 352 262 358 286 358C310 358 332 352 354 338" fill="none" stroke="#000000" stroke-width="24" stroke-linecap="round"/>
+  <path d="M218 338C240 352 262 358 286 358C310 358 332 352 354 338" fill="none" stroke="#6E21AF" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="286" cy="364" r="14" fill="#CFA9EE" stroke="#000000" stroke-width="6"/>
+  <circle cx="282" cy="360" r="3" fill="#FFFFFF"/>
+
+  <!-- Clean Geometric Breath Waves -->
+  <path d="M188 408C216 394 244 394 272 408C300 422 328 422 356 408" fill="none" stroke="#EFEAD3" stroke-width="9" stroke-linecap="round"/>
+  <path d="M224 432C244 422 264 422 284 432C304 442 324 442 344 432" fill="none" stroke="#9445CD" stroke-width="7" stroke-linecap="round"/>
 </svg>

@@ -1,153 +1,174 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#0d1117" />
+  <meta name="theme-color" content="#000000" id="meta-theme-color" />
   <meta name="description" content="Relax-Helper: Ruhige Offline-App für Entspannung, besseren Schlaf, feste Routinen und Abend-Reflexion." />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Relax-Helper" />
-  <title>Relax-Helper</title>
+  <title>Relax-Helper — stay hungry.</title>
 
   <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/icon-32.png" />
   <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
-  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./css/tokens.css" />
   <link rel="stylesheet" href="./css/styles.css" />
 </head>
 <body>
   <a href="#view-container" class="skip-link">Zum Inhalt springen</a>
 
-  <div class="app-shell">
-    <!-- Desktop Sidebar -->
-    <aside class="sidebar" aria-label="Hauptnavigation">
-      <a href="#today" class="brand" data-route="today">
-        <img src="./icons/icon.svg" alt="" class="brand-mark" width="34" height="34" />
-        <div>
-          <span class="brand-name">Relax-Helper</span>
-          <span class="brand-sub">Lokal &amp; Offline</span>
-        </div>
-      </a>
-
-      <nav class="sidebar-nav">
-        <a href="#today" class="nav-item" data-route="today" data-accent="sage">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3 10.5L12 3l9 7.5"></path>
-            <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
-          </svg>
-          <span>Heute</span>
+  <div class="ron-shell">
+    <!-- Variante A: Rail-Anchor Header -->
+    <header class="ron-header" aria-label="Hauptnavigation">
+      <div class="ron-header-rail">
+        <a href="#today" class="ron-logo-circle" data-route="today" aria-label="Relax-Helper Startseite">
+          <img src="./icons/logo-mark.svg" alt="Relax-Helper Logo" width="86" height="86" />
         </a>
-        <a href="#breathing" class="nav-item" data-route="breathing" data-accent="sage">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="8"></circle>
-            <circle cx="12" cy="12" r="3"></circle>
-          </svg>
-          <span>Atmung</span>
-        </a>
-        <a href="#meditation" class="nav-item" data-route="meditation" data-accent="lavender">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="13" r="8"></circle>
-            <path d="M12 9v4l2.5 2"></path>
-            <path d="M9 2h6"></path>
-          </svg>
-          <span>Meditation</span>
-        </a>
-        <a href="#reflection" class="nav-item" data-route="reflection" data-accent="lavender">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
-          </svg>
-          <span>Reflexion</span>
-        </a>
-        <a href="#checklists" class="nav-item" data-route="checklists" data-accent="sage">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M9 11l3 3L22 4"></path>
-            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
-          </svg>
-          <span>Checklisten</span>
-        </a>
-        <a href="#braindump" class="nav-item" data-route="braindump" data-accent="amber">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 17l6-6 4 4 6-6"></path>
-            <path d="M4 7h6"></path>
-          </svg>
-          <span>Parkplatz</span>
-        </a>
-        <a href="#settings" class="nav-item" data-route="settings" data-accent="sage">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="3"></circle>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c0 .66.39 1.26 1 1.51.2.09.42.13.64.13H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-          </svg>
-          <span>Einstellungen</span>
-        </a>
-      </nav>
-
-      <div class="sidebar-footer">
-        Alle Daten bleiben ausschließlich lokal auf diesem Gerät.<br />
-        Kein Login · Keine Tracker · Offline nutzbar.
       </div>
-    </aside>
 
-    <!-- Main Area -->
-    <div class="main-area">
-      <header class="mobile-topbar">
-        <a href="#today" class="brand" data-route="today">
-          <img src="./icons/icon.svg" alt="" class="brand-mark" width="32" height="32" />
-          <span class="brand-name">Relax-Helper</span>
-        </a>
-        <div style="display:flex; align-items:center; gap:8px;">
+      <div class="ron-header-bar">
+        <div class="ron-header-brand">
+          <a href="#today" class="ron-claim" data-route="today">stay hungry.</a>
+        </div>
+
+        <nav class="ron-nav" aria-label="Bereiche">
+          <a href="#today" class="nav-pill" data-route="today">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 10.5L12 3l9 7.5"></path>
+              <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+            </svg>
+            <span>Heute</span>
+          </a>
+          <a href="#breathing" class="nav-pill" data-route="breathing">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="8"></circle>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+            <span>Atmung</span>
+          </a>
+          <a href="#meditation" class="nav-pill" data-route="meditation">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="13" r="8"></circle>
+              <path d="M12 9v4l2.5 2"></path>
+              <path d="M9 2h6"></path>
+            </svg>
+            <span>Meditation</span>
+          </a>
+          <a href="#reflection" class="nav-pill" data-route="reflection">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+            </svg>
+            <span>Reflexion</span>
+          </a>
+          <a href="#checklists" class="nav-pill" data-route="checklists">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 11l3 3L22 4"></path>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+            <span>Checklisten</span>
+          </a>
+          <a href="#braindump" class="nav-pill" data-route="braindump">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 17l6-6 4 4 6-6"></path>
+              <path d="M4 7h6"></path>
+            </svg>
+            <span>Parkplatz</span>
+          </a>
+        </nav>
+
+        <div class="ron-header-actions">
           <span id="topbar-date" class="topbar-date"></span>
-          <a href="#settings" class="btn btn-ghost btn-icon" data-route="settings" aria-label="Einstellungen">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <button
+            type="button"
+            id="theme-toggle"
+            class="btn btn-ghost btn-icon"
+            aria-label="Farbschema umschalten"
+            title="Light / Dark Mode wechseln"
+          >
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+            </svg>
+          </button>
+          <a href="#settings" class="btn btn-secondary btn-icon" data-route="settings" aria-label="Einstellungen" title="Einstellungen">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="12" cy="12" r="3"></circle>
               <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c0 .66.39 1.26 1 1.51.2.09.42.13.64.13H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
             </svg>
           </a>
         </div>
-      </header>
+      </div>
 
+      <div class="ron-header-spacer" aria-hidden="true"></div>
+    </header>
+
+    <!-- Uniform 1120px Content Frame -->
+    <div class="ron-content-stage">
+      <div class="ron-rail-spacer" aria-hidden="true"></div>
       <main id="view-container" class="view-container" tabindex="-1"></main>
+      <div class="ron-rail-spacer" aria-hidden="true"></div>
     </div>
+
+    <footer class="ron-footer-stage">
+      <div class="ron-rail-spacer" aria-hidden="true"></div>
+      <footer class="ron-footer">
+        <span>Relax-Helper · Alle Daten bleiben ausschließlich lokal auf diesem Gerät.</span>
+        <span class="mono-meta">Kein Login · Keine Tracker · Offline-First</span>
+      </footer>
+      <div class="ron-rail-spacer" aria-hidden="true"></div>
+    </footer>
   </div>
 
-  <!-- Mobile Bottom Navigation -->
+  <!-- Mobile Bottom Navigation (< 960px) -->
   <nav class="bottom-nav" aria-label="Schnellnavigation">
-    <a href="#today" class="nav-item" data-route="today" data-accent="sage">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <a href="#today" class="bottom-nav-item" data-route="today">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M3 10.5L12 3l9 7.5"></path>
         <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
       </svg>
       <span>Heute</span>
     </a>
-    <a href="#breathing" class="nav-item" data-route="breathing" data-accent="sage">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <a href="#breathing" class="bottom-nav-item" data-route="breathing">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="12" cy="12" r="8"></circle>
         <circle cx="12" cy="12" r="3"></circle>
       </svg>
       <span>Atmen</span>
     </a>
-    <a href="#meditation" class="nav-item" data-route="meditation" data-accent="lavender">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <a href="#meditation" class="bottom-nav-item" data-route="meditation">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="12" cy="13" r="8"></circle>
         <path d="M12 9v4l2.5 2"></path>
         <path d="M9 2h6"></path>
       </svg>
       <span>Stille</span>
     </a>
-    <a href="#reflection" class="nav-item" data-route="reflection" data-accent="lavender">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <a href="#reflection" class="bottom-nav-item" data-route="reflection">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
       </svg>
       <span>Reflexion</span>
     </a>
-    <a href="#checklists" class="nav-item" data-route="checklists" data-accent="sage">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <a href="#checklists" class="bottom-nav-item" data-route="checklists">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M9 11l3 3L22 4"></path>
         <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
       </svg>
       <span>Check</span>
     </a>
-    <a href="#braindump" class="nav-item" data-route="braindump" data-accent="amber">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <a href="#braindump" class="bottom-nav-item" data-route="braindump">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M4 17l6-6 4 4 6-6"></path>
         <path d="M4 7h6"></path>
       </svg>

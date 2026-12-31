@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Relax-Helper Logo Mark">
+  <!-- Relax-Helper Mark (no outer ring, designed to sit inside the Variante-A Beige circle frame) -->
+  <!-- Electric Violet Crescent Moon (cel-shaded hard edge) -->
+  <path
+    d="M276 62C170 62 84 148 84 254C84 360 170 446 276 446C324 446 368 428 402 398C375 408 346 413 316 413C215 413 133 331 133 230C133 158 175 95 236 66C249 63 262 62 276 62Z"
+    fill="#6E21AF"
+    stroke="#000000"
+    stroke-width="11"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M122 286C136 362 203 420 285 420C326 420 364 405 394 381C366 401 334 413 297 413C199 413 131 358 122 286Z"
+    fill="#410E74"
+  />
+  <path
+    d="M144 158C163 122 192 94 228 77"
+    fill="none"
+    stroke="#CFA9EE"
+    stroke-width="12"
+    stroke-linecap="round"
+  />
+
+  <!-- Geometric Four-Point Stars -->
+  <path
+    d="M368 74L377 101L404 110L377 119L368 146L359 119L332 110L359 101Z"
+    fill="#FCB023"
+    stroke="#000000"
+    stroke-width="7"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M418 144L423 158L437 163L423 168L418 182L413 168L399 163L413 158Z"
+    fill="#EFEAD3"
+  />
+
+  <!-- Calm Resting Cat Head -->
+  <path
+    d="M178 242L193 138L260 189L314 189L381 138L396 242C396 314 348 360 287 360C226 360 178 314 178 242Z"
+    fill="#F68E0C"
+    stroke="#000000"
+    stroke-width="13"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M343 187L381 138L396 242C396 314 348 360 287 360C318 353 355 314 355 247C355 223 350 202 343 187Z"
+    fill="#B96118"
+  />
+  <path
+    d="M200 228L210 165L241 189"
+    fill="none"
+    stroke="#FEE4B4"
+    stroke-width="8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Inner Ears -->
+  <path d="M205 204L212 162L248 190Z" fill="#410E74" stroke="#000000" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M369 204L362 162L326 190Z" fill="#410E74" stroke="#000000" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Bold Black Tiger Stripes -->
+  <path d="M287 189V225" stroke="#000000" stroke-width="12" stroke-linecap="round"/>
+  <path d="M251 194L261 220" stroke="#000000" stroke-width="10" stroke-linecap="round"/>
+  <path d="M323 194L313 220" stroke="#000000" stroke-width="10" stroke-linecap="round"/>
+  <path d="M185 264H214" stroke="#000000" stroke-width="10" stroke-linecap="round"/>
+  <path d="M193 290H217" stroke="#000000" stroke-width="9" stroke-linecap="round"/>
+  <path d="M389 264H360" stroke="#000000" stroke-width="10" stroke-linecap="round"/>
+  <path d="M381 290H357" stroke="#000000" stroke-width="9" stroke-linecap="round"/>
+  <!-- Closed Eyes -->
+  <path d="M229 264C239 278 260 278 270 264" fill="none" stroke="#000000" stroke-width="11" stroke-linecap="round"/>
+  <path d="M304 264C314 278 335 278 345 264" fill="none" stroke="#000000" stroke-width="11" stroke-linecap="round"/>
+  <!-- Muzzle & Nose -->
+  <path d="M258 298C258 288 272 286 287 286C302 286 316 288 316 298C316 315 302 327 287 327C272 327 258 315 258 298Z" fill="#EFEAD3" stroke="#000000" stroke-width="7"/>
+  <path d="M273 292H301L287 309Z" fill="#000000"/>
+  <path d="M287 309V318M270 317C276 323 282 323 287 318C292 323 298 323 304 317" fill="none" stroke="#000000" stroke-width="6" stroke-linecap="round"/>
+  <!-- Electric Violet Collar + Bell -->
+  <path d="M205 351C231 368 258 375 287 375C316 375 343 368 369 351" fill="none" stroke="#000000" stroke-width="28" stroke-linecap="round"/>
+  <path d="M205 351C231 368 258 375 287 375C316 375 343 368 369 351" fill="none" stroke="#6E21AF" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="287" cy="382" r="16" fill="#CFA9EE" stroke="#000000" stroke-width="7"/>
+  <circle cx="282" cy="377" r="3.5" fill="#FFFFFF"/>
+  <!-- Breath Waves -->
+  <path d="M170 434C204 417 238 417 272 434C306 451 340 451 374 434" fill="none" stroke="#EFEAD3" stroke-width="11" stroke-linecap="round"/>
+  <path d="M214 464C238 452 262 452 286 464C310 476 334 476 358 464" fill="none" stroke="#9445CD" stroke-width="9" stroke-linecap="round"/>
+</svg>
